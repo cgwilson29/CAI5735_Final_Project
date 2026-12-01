@@ -162,12 +162,13 @@ def _(df, plt):
     counts = df['Diabetes_binary'].value_counts().sort_index()
     n0, n1 = (int(counts[0]), int(counts[1]))
     _fig, _ax = plt.subplots(figsize=(5.5, 4))
-    _ax.bar(['No diabetes (0)', 'Diabetes / prediabetes (1)'], [n0, n1], color=['#4c9be8', '#e8634c'])
+    _ax.bar(['No diabetes', 'Diabetes /\nprediabetes'], [n0, n1], color=['#4c9be8', '#e8634c'])
     for _i, _v in enumerate([n0, n1]):
-        _ax.text(_i, _v + n0 * 0.01, f'{_v:,}\n({100 * _v / (n0 + n1):.1f}%)', ha='center', fontsize=11)
+        _ax.text(_i, _v + n0 * 0.02, f'{_v:,}\n({100 * _v / (n0 + n1):.1f}%)', ha='center', fontsize=10)
+    _ax.set_ylim(0, max(n0, n1) * 1.18)
     _ax.set_ylabel('Respondents')
     _ax.set_title('Outcome balance (BRFSS 2015)')
-    _fig
+    _fig  # headroom so the labels clear the title
 
 
 @app.cell

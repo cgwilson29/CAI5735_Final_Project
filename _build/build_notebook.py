@@ -185,12 +185,13 @@ n0, n1 = int(counts[0]), int(counts[1])
 
 fig, ax = plt.subplots(figsize=(5.5, 4))
 ax.bar(
-    ["No diabetes (0)", "Diabetes / prediabetes (1)"],
+    ["No diabetes", "Diabetes /\\nprediabetes"],
     [n0, n1],
     color=["#4c9be8", "#e8634c"],
 )
 for i, v in enumerate([n0, n1]):
-    ax.text(i, v + n0 * 0.01, f"{v:,}\\n({100 * v / (n0 + n1):.1f}%)", ha="center", fontsize=11)
+    ax.text(i, v + n0 * 0.02, f"{v:,}\\n({100 * v / (n0 + n1):.1f}%)", ha="center", fontsize=10)
+ax.set_ylim(0, max(n0, n1) * 1.18)   # headroom so the labels clear the title
 ax.set_ylabel("Respondents")
 ax.set_title("Outcome balance (BRFSS 2015)")
 fig
