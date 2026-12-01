@@ -1,0 +1,20 @@
+# CAI5735 Final Project — CAI 5735 "Build and evaluate classification models"
+#
+# Minimum versions. Tested locally with:
+#   python 3.14.8, pandas 3.x, numpy 2.x, scikit-learn 1.9.x,
+#   scipy 1.18.x, matplotlib 3.11.x, seaborn 0.13.x, marimo 0.14.x, pytest 9.x
+#
+# Install:  python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+# Do NOT `!pip install` inside the notebook.
+
+marimo>=0.13          # notebook engine (the required format for the analysis)
+pandas>=2.0
+numpy>=1.26
+scikit-learn>=1.4
+scipy>=1.10
+matplotlib>=3.7
+seaborn>=0.13
+pytest>=7
+
+# Optional stretch model (the notebook runs and simply skips it if absent):
+# xgboost>=2.0

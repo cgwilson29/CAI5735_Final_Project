@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+
+# Environments
+.venv/
+env/
+venv/
+
+# Notebooks / tooling artifacts
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Non-final data: top-level CSVs (heart-failure fallback) stay out of git (re-downloadable).
+# NOTE: data/cdc/ (the final dataset) IS committed — UCI CC-BY / CDC public domain.
+data/*.csv
+data/*.zip
+data/raw/
+!data/README.txt
+
+# Outputs regenerated on run
+outputs/
+
+# OS
+.DS_Store
+
+# Authoring: keep the generator, drop the generated ipynb
+_build/*.ipynb
+
+# Archived candidate datasets (re-downloadable; documented in data/README.txt)
+data/ckd/
+data/support2/
+
+# Internal working notes (kept locally; not for the public repo)
+STATUS.md
