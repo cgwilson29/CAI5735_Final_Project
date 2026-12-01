@@ -110,6 +110,7 @@ committed dataset, and both authors reviewed every cell; the final wording is ou
 
 ## Submission
 
+- **GitHub repository:** https://github.com/cgwilson29/CAI5735_Final_Project (also provided in the discussion post)
 - Notebook (this repo) → Canvas: `[link / PDF — fill in]`
 - Discussion post (one member): `[fill in]`
 - App (GitHub Pages): `[link — fill in]`

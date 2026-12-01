@@ -827,7 +827,7 @@ def _(mo):
     **Team members:** Karissa Kocourek, Cameron Wilson
 
     <!--
-    GitHub repository: https://github.com/cgwilson29/CAI5735_Final_Project (to be created)
+    GitHub repository: https://github.com/cgwilson29/CAI5735_Final_Project
     (Discussion post, app, and video links go in the README and the Canvas discussion.)
     -->
     """)
