@@ -1,0 +1,81 @@
+/* ============================================================================
+   CAI 5735 Final Project App — DESIGN TOKENS
+   All visual decisions live here as CSS custom properties. Components in
+   app.css consume tokens only, so the final theme (M6) is a pure value swap
+   with zero component changes. Dark is the default (index.html
+   data-theme="dark"); the light block is a placeholder for M6.
+   ========================================================================== */
+
+:root,
+:root[data-theme='dark'] {
+  /* ---- surfaces (deep navy, glassy) ---- */
+  --bg: #070b16;
+  --bg-soft: #0b1120;
+  --surface: rgba(148, 163, 184, 0.055);
+  --surface-raised: rgba(148, 163, 184, 0.1);
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.32);
+
+  /* ---- text ---- */
+  --text: #eef2fb;
+  --text-dim: #a7b1c9;
+  --text-faint: #6d7896;
+
+  /* ---- accent (teal → violet), reserved for emphasis / positive actions ---- */
+  --accent: #2dd4bf;
+  --accent-b: #8b5cf6;
+  --accent-soft: rgba(45, 212, 191, 0.13);
+  --accent-grad: linear-gradient(120deg, #2dd4bf 10%, #8b5cf6 90%);
+
+  /* ---- semantics (one palette, every chart) ---- */
+  --risk: #f97316;        /* warm orange — flagged / positive class */
+  --risk-strong: #ef4444; /* warm red — high risk */
+  --safe: #38bdf8;        /* cool blue — not flagged / negative class */
+  --good: #34d399;
+  --warn: #fbbf24;
+
+  /* ---- per-model accents (match the notebook's COLORS, tuned for dark) ---- */
+  --m-lr: #4c9be8;
+  --m-dt: #e8634c;
+  --m-rf: #6bbf59;
+  --m-gbm: #b37feb;
+  --m-knn: #f2b134;
+
+  /* ---- radii ---- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* ---- motion ---- */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-med: 220ms;
+  --dur-slow: 420ms;
+
+  /* ---- type ---- */
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+
+  /* ---- layout ---- */
+  --content-max: 1180px;
+  --nav-h: 60px;
+
+  color-scheme: dark;
+}
+
+/* ---- light theme (placeholder — finalized at M6) ---- */
+:root[data-theme='light'] {
+  --bg: #f4f6fb;
+  --bg-soft: #ffffff;
+  --surface: rgba(15, 23, 42, 0.035);
+  --surface-raised: rgba(15, 23, 42, 0.06);
+  --border: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.24);
+  --text: #0f172a;
+  --text-dim: #46536e;
+  --text-faint: #67738e;
+  --accent-soft: rgba(45, 212, 191, 0.2);
+  --accent-grad: linear-gradient(120deg, #0d9488 10%, #7c3aed 90%);
+  color-scheme: light;
+}
