@@ -2277,7 +2277,7 @@ h3 {
   border-radius: 50%;
   border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   background: var(--accent-grad);
-  color: #071018;
+  color: var(--fab-ink);
   cursor: pointer;
   box-shadow: 0 14px 34px -12px color-mix(in srgb, var(--accent-b) 70%, transparent);
   transition: transform var(--dur-fast) var(--ease);
@@ -2302,8 +2302,12 @@ h3 {
   top: 0;
   right: 0;
   z-index: 130;
-  display: grid;
-  grid-template-rows: auto auto 1fr auto auto;
+  /* flex, not a fixed 5-row grid: __progress unmounts the moment the
+     engine leaves "loading", and a fixed template would then map the 1fr row
+     onto the input row, centering the composer in the panel. flex + flex:1 on
+     __msgs keeps the composer pinned to the bottom in every state. */
+  display: flex;
+  flex-direction: column;
   gap: 10px;
   width: min(420px, calc(100vw - 32px));
   height: 100dvh;
@@ -2453,6 +2457,8 @@ h3 {
   display: grid;
   gap: 10px;
   align-content: start;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 2px;
   scrollbar-width: thin;

@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 
 import type { ModelCurves, ModelMeta } from '../data/appData'
 import { confusionAt } from '../lib/curves'
-import { cssVar, withAlpha } from '../lib/theme'
+import { cssVar, useThemeVersion, withAlpha } from '../lib/theme'
 
 /**
  * Confusion-matrix grid (plan §5.3): one mini heatmap per selected model,
@@ -27,11 +27,12 @@ export default function ConfusionGrid({
   testPos: number
   testNeg: number
 }) {
+  const themeVersion = useThemeVersion() // re-render on swap — colors read at render
   const good = cssVar('--good', '#34d399')
   const bad = cssVar('--risk', '#f97316')
 
   return (
-    <div className="cm">
+    <div className="cm" data-theme-version={themeVersion}>
       {models.map((m) => {
         const c = curves[m.id]
         if (!c) return null

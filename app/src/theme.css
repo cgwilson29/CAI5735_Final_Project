@@ -26,6 +26,7 @@
   --accent-b: #8b5cf6;
   --accent-soft: rgba(45, 212, 191, 0.13);
   --accent-grad: linear-gradient(120deg, #2dd4bf 10%, #8b5cf6 90%);
+  --fab-ink: #071018;
 
   /* ---- semantics (one palette, every chart) ---- */
   --risk: #f97316;        /* warm orange — flagged / positive class */
@@ -65,19 +66,27 @@
   color-scheme: dark;
 }
 
-/* ---- light theme (placeholder — finalized at M6) ---- */
+/* ---- light theme (first pass — final tuning iterates toward M6) ---- */
 :root[data-theme='light'] {
   --bg: #f4f6fb;
   --bg-soft: #ffffff;
   --surface: rgba(15, 23, 42, 0.035);
-  --surface-raised: rgba(15, 23, 42, 0.06);
+  --surface-raised: rgba(15, 23, 42, 0.07);
   --border: rgba(15, 23, 42, 0.12);
-  --border-strong: rgba(15, 23, 42, 0.24);
+  --border-strong: rgba(15, 23, 42, 0.26);
   --text: #0f172a;
   --text-dim: #46536e;
   --text-faint: #67738e;
-  --accent-soft: rgba(45, 212, 191, 0.2);
+  --accent: #0d9488;
+  --accent-b: #7c3aed;
+  --accent-soft: rgba(13, 148, 136, 0.12);
   --accent-grad: linear-gradient(120deg, #0d9488 10%, #7c3aed 90%);
+  --risk: #ea580c;
+  --risk-strong: #dc2626;
+  --safe: #0284c7;
   --safe-deep: #0284c7;
+  --good: #059669;
+  --warn: #b45309;
+  --fab-ink: #ffffff;
   color-scheme: light;
 }

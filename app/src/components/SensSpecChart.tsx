@@ -4,7 +4,7 @@ import * as d3 from 'd3'
 import type { ModelCurves, ModelMeta } from '../data/appData'
 import { operatingPoint } from '../lib/curves'
 import { useSize } from '../lib/useSize'
-import { cssVar } from '../lib/theme'
+import { cssVar, useThemeVersion } from '../lib/theme'
 
 /**
  * Sensitivity & specificity vs threshold (plan §5.2 — *the* signature chart).
@@ -30,6 +30,8 @@ export default function SensSpecChart({
   const svgRef = useRef<SVGSVGElement | null>(null)
   const legendRef = useRef<HTMLDivElement | null>(null)
   const h = 320
+
+  const themeVersion = useThemeVersion()
 
   useEffect(() => {
     const svgEl = svgRef.current
@@ -166,7 +168,7 @@ export default function SensSpecChart({
         )
       })
       .join('')
-  }, [models, curves, threshold, w, h, winnerId, youden])
+  }, [models, curves, threshold, w, h, winnerId, youden, themeVersion])
 
   return (
     <div className="sspec" ref={ref} style={{ height: h + 34 }}>

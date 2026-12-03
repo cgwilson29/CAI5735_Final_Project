@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { MouseEvent } from 'react'
 
+import { getAppTheme, setAppTheme, type AppTheme } from '../lib/theme'
+
 export const SECTIONS = [
   { id: 'hero', label: 'Overview' },
   { id: 'research-question', label: 'Question' },
@@ -18,6 +20,15 @@ export type SectionId = (typeof SECTIONS)[number]['id']
  */
 export default function TopNav({ onExplore }: { onExplore: () => void }) {
   const [active, setActive] = useState<SectionId>('hero')
+  const [theme, setTheme] = useState<AppTheme>(() => getAppTheme())
+
+  useEffect(() => {
+    const onTheme = () => setTheme(getAppTheme())
+    window.addEventListener('app-theme', onTheme)
+    return () => window.removeEventListener('app-theme', onTheme)
+  }, [])
+
+  const toggleTheme = () => setAppTheme(theme === 'dark' ? 'light' : 'dark')
 
   useEffect(() => {
     let raf = 0
@@ -74,6 +85,32 @@ export default function TopNav({ onExplore }: { onExplore: () => void }) {
             </a>
           ))}
         </div>
+        <button
+          className="icon-btn"
+          type="button"
+          id="theme-toggle"
+          onClick={toggleTheme}
+          aria-pressed={theme === 'light'}
+          aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            {theme === 'dark' ? (
+              <>
+                <circle cx="12" cy="12" r="4" fill="currentColor" />
+                <path
+                  d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  fill="none"
+                />
+              </>
+            ) : (
+              <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="currentColor" />
+            )}
+          </svg>
+        </button>
         <button className="btn btn--ghost btn--sm" type="button" onClick={onExplore} id="explore-btn">
           ✦ Explore
         </button>

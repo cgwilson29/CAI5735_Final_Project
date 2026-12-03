@@ -1,7 +1,7 @@
 import { Fragment, type CSSProperties } from 'react'
 
 import type { SubgroupCell } from '../data/appData'
-import { qualityScale, withAlpha } from '../lib/theme'
+import { qualityScale, useThemeVersion, withAlpha } from '../lib/theme'
 
 /**
  * Robustness heatmap (plan §10.5): the winner's test-set AUROC inside each of
@@ -11,6 +11,7 @@ import { qualityScale, withAlpha } from '../lib/theme'
  * so screen readers get the full grid.
  */
 export default function SubgroupHeatmap({ cells }: { cells: SubgroupCell[] }) {
+  const themeVersion = useThemeVersion() // re-render on swap — colors read at render
   const aucs = cells.map((c) => c.auroc)
   const lo = aucs.length ? Math.min(...aucs) : 0
   const hi = aucs.length ? Math.max(...aucs) : 1
@@ -43,7 +44,7 @@ export default function SubgroupHeatmap({ cells }: { cells: SubgroupCell[] }) {
   if (cells.length === 0) return null
 
   return (
-    <div className="heat">
+    <div className="heat" data-theme-version={themeVersion}>
       <table className="heat__table">
         <caption className="sr-only">
           Winner model AUROC within sex by age subgroups of the test set, with sample size and base

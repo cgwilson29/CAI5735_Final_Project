@@ -120,6 +120,13 @@ export async function startTour(onDone?: () => void): Promise<void> {
       classes: 'cai-tour',
       cancelIcon: { enabled: true, label: 'End tour' },
       positionOptions: { padding: 10, offset: 8 },
+      // Shepherd 16 scrolls the pinned target into view when a step shows;
+      // center it (the sticky nav never covers it) and honor reduced motion.
+      scrollTo: true,
+      scrollToHandler: (el: HTMLElement) => {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
+      },
     },
   })
 

@@ -6,6 +6,8 @@
  * token swap re-skins the charts with zero component changes.
  */
 
+import { useEffect, useState } from 'react'
+
 const rootStyle = () => getComputedStyle(document.documentElement)
 
 /** Read a design token (e.g. `--risk`), with a fallback for SSR/odd states. */
@@ -53,4 +55,51 @@ export function withAlpha(color: string, alpha: number): string {
   if (c.startsWith('#')) return hexToRgba(c, alpha)
   if (c.startsWith('rgb')) return c.replace('rgb(', 'rgba(').replace(')', `, ${alpha})`)
   return c
+}
+
+/* ------------------------------------------------------------------ *
+ * App theme (dark / light) — token swap + live re-skin notification
+ * ------------------------------------------------------------------ */
+
+export type AppTheme = 'dark' | 'light'
+
+declare global {
+  interface WindowEventMap {
+    'app-theme': CustomEvent<{ theme: AppTheme }>
+  }
+}
+
+/**
+ * Apply a theme: swap the `data-theme` attribute (every component consumes
+ * tokens, so the whole app re-skins), persist the choice, and notify
+ * token-reading components (charts, cloud) so they re-render live.
+ */
+export function setAppTheme(theme: AppTheme): void {
+  document.documentElement.dataset.theme = theme
+  try {
+    localStorage.setItem('cai5735-theme', theme)
+  } catch {
+    /* storage unavailable — the theme just won't persist */
+  }
+  window.dispatchEvent(new CustomEvent('app-theme', { detail: { theme } }))
+}
+
+/** The theme currently applied on `<html>` (dark is the default). */
+export function getAppTheme(): AppTheme {
+  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
+}
+
+/**
+ * Bumps on every theme swap. Components that read design tokens at render or
+ * effect time include the returned version in their deps, so charts and the
+ * hero cloud re-skin live when the theme changes.
+ */
+export function useThemeVersion(): number {
+  const [version, setVersion] = useState(0)
+  useEffect(() => {
+    const onTheme = () => setVersion((v) => v + 1)
+    window.addEventListener('app-theme', onTheme)
+    return () => window.removeEventListener('app-theme', onTheme)
+  }, [])
+  return version
 }

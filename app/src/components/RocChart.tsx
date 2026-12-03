@@ -3,7 +3,7 @@ import * as d3 from 'd3'
 
 import type { ModelCurves, ModelMeta } from '../data/appData'
 import { useSize } from '../lib/useSize'
-import { cssVar } from '../lib/theme'
+import { cssVar, useThemeVersion } from '../lib/theme'
 
 /**
  * Overlaid ROC curves (plan §5.1, signature chart #1): every selected model on
@@ -31,6 +31,8 @@ export default function RocChart({
   const svgRef = useRef<SVGSVGElement | null>(null)
   const tipRef = useRef<HTMLDivElement | null>(null)
   const h = 340
+
+  const themeVersion = useThemeVersion()
 
   useEffect(() => {
     const svgEl = svgRef.current
@@ -251,7 +253,7 @@ export default function RocChart({
       .attr('fill', dim)
       .style('font-size', '11px')
       .text('True positive rate (sensitivity)')
-  }, [models, curves, focus, w, h, winnerId, youden, onFocus])
+  }, [models, curves, focus, w, h, winnerId, youden, onFocus, themeVersion])
 
   return (
     <div className="roc" ref={ref} style={{ height: h + 32 }}>

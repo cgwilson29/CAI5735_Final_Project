@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 
 import SectionShell from '../components/SectionShell'
 import { loadAppData, type AppData, type FeatureMeta, type Persona } from '../data/appData'
-import { loadAllModels, predict, verdict, type ModelBundle, type ModelId } from '../inference'
+import { loadModel, predict, verdict, type ModelBundle, type ModelId } from '../inference'
 import { speak, stopSpeaking, ttsSupported } from '../lib/tts'
 
 /**
@@ -113,7 +113,7 @@ export default function Playground() {
   const [data, setData] = useState<AppData | null>(null)
   const [x, setX] = useState<number[] | null>(null)
   const [threshold, setThreshold] = useState(0.142)
-  const [bundles, setBundles] = useState<ModelBundle[] | null>(null)
+  const [bundles, setBundles] = useState<Partial<Record<ModelId, ModelBundle>>>({})
   const [probs, setProbs] = useState<Partial<Record<ModelId, number>> | null>(null)
   const [copied, setCopied] = useState(false)
   const [speaking, setSpeaking] = useState(false)
@@ -140,18 +140,30 @@ export default function Playground() {
 
   // Load the five model bundles when the playground scrolls into view
   // (KNN's 11 MB prototype blob is the reason this is lazy, not eager).
+  // Deps [data]: the form only mounts once the data has arrived — on first
+  // mount the form ref is null, so a deps-less effect would never arm the
+  // observer and the section would sit on "loading" forever.
   useEffect(() => {
     const el = formRef.current
-    if (!el || loadedRef.current) return
+    if (!data || !el || loadedRef.current) return
     let cancelled = false
     const io = new IntersectionObserver(
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return
         io.disconnect()
         loadedRef.current = true
-        void loadAllModels().then((bs) => {
-          if (!cancelled) setBundles(bs)
-        })
+        // Progressive: each model appears as soon as ITS bundle arrives —
+        // the four small ones in milliseconds; the 11 MB k-NN is the long
+        // pole and fills in when it lands.
+        for (const m of data.models) {
+          void loadModel(m.id as ModelId)
+            .then((b) => {
+              if (!cancelled) setBundles((prev) => ({ ...prev, [m.id]: b }))
+            })
+            .catch(() => {
+              /* that model's bar stays "…" — replicas footnote covers it */
+            })
+        }
       },
       { rootMargin: '400px' },
     )
@@ -160,7 +172,7 @@ export default function Playground() {
       cancelled = true
       io.disconnect()
     }
-  }, [])
+  }, [data])
 
   // URL share state: #playground?persona=<id> or #playground?pr=<b64 profile>&t=<threshold>.
   // Precedence: persona link > custom profile (pr) > threshold (t).
@@ -198,15 +210,16 @@ export default function Playground() {
   const xRef = useRef(x)
   xRef.current = x
   useEffect(() => {
-    if (!bundles || !x) return
+    if (!x) return
     const t = window.setTimeout(() => {
       const out: Partial<Record<ModelId, number>> = {}
-      for (const b of bundles) out[b.id] = predict(b, x)
+      for (const b of Object.values(bundles)) if (b) out[b.id] = predict(b, x)
       setProbs(out)
     }, 90)
     return () => window.clearTimeout(t)
   }, [bundles, x])
 
+  const loadedCount = Object.keys(bundles).length
   const winner = data?.models.find((m) => m.name === data.winner)
   const winnerId: ModelId = (winner?.id as ModelId | undefined) ?? 'boost'
   const pWin = probs?.[winnerId]
@@ -350,10 +363,10 @@ export default function Playground() {
 
             <div className="card">
               <h3 className="card__title">What the models say</h3>
-              {!bundles ? (
+              {loadedCount === 0 ? (
                 <p className="pg__loading" role="status">
                   Loading the five model replicas in your browser… (the k-NN
-                  replica is 11 MB — a moment)
+                  replica is 11 MB — the others fill in as they arrive)
                 </p>
               ) : (
                 <div className="pg__models" role="list" aria-label="Live predictions for each model">
@@ -390,6 +403,12 @@ export default function Playground() {
                   })}
                 </div>
               )}
+
+              {loadedCount < data.models.length ? (
+                <p className="pg__loading" role="status">
+                  {loadedCount} of {data.models.length} replicas loaded — the k-NN replica is 11 MB
+                </p>
+              ) : null}
 
               {winner && pWin != null && (
                 <div className="pg__verdictcard" aria-live="polite">

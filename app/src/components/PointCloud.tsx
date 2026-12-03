@@ -19,11 +19,23 @@ import { loadCloud, type CloudMeta } from '../data/cloud'
  * keeps mid-risk points a distinct hue instead of a blue-to-red purple wash.
  * A light gamma pushes the large low-risk mass toward the blue end.
  */
-const C_LOW = [0.055, 0.647, 0.914] // #0ea5e9 --safe-deep (denser blue mass)
-const C_MID = [0.984, 0.749, 0.141] // #fbbf24 --warn
-const C_HIGH = [0.937, 0.267, 0.267] // #ef4444 --risk-strong
+function rampFromTokens(): [number[], number[], number[]] {
+  const s = getComputedStyle(document.documentElement)
+  const read = (name: string, fb: string): number[] => {
+    const h = (s.getPropertyValue(name).trim() || fb).replace('#', '')
+    return [
+      parseInt(h.slice(0, 2), 16) / 255,
+      parseInt(h.slice(2, 4), 16) / 255,
+      parseInt(h.slice(4, 6), 16) / 255,
+    ]
+  }
+  return [read('--safe-deep', '#0ea5e9'), read('--warn', '#fbbf24'), read('--risk-strong', '#ef4444')]
+}
+
+let RAMP = rampFromTokens()
 
 function riskColor(r: number, out: Float32Array, o: number): void {
+  const [C_LOW, C_MID, C_HIGH] = RAMP
   const t = Math.pow(Math.min(1, Math.max(0, r)), 0.55)
   const a = t < 0.5 ? C_LOW : C_MID
   const b = t < 0.5 ? C_MID : C_HIGH
@@ -132,7 +144,8 @@ export default function PointCloud() {
 
       const geometry = new THREE.BufferGeometry()
       geometry.setAttribute('position', new THREE.BufferAttribute(pos, 3))
-      geometry.setAttribute('color', new THREE.BufferAttribute(col, 3))
+      const colAttr = new THREE.BufferAttribute(col, 3)
+      geometry.setAttribute('color', colAttr)
       // Normal (not additive) blending: additive makes dense blue masses
       // self-bleach to white and swamps the warm risk colors. Higher opacity
       // than round 1 — the user wanted more pronounced color separation.
@@ -186,7 +199,9 @@ export default function PointCloud() {
       // Axis tail lines — faint, matching the label style (--text-dim @ .5).
       // Cloud edges: x 1.75, y/z 1.05 (the aspect extents).
       const tailMat = new THREE.LineBasicMaterial({
-        color: new THREE.Color(0.655, 0.698, 0.788),
+        color: new THREE.Color(
+          getComputedStyle(document.documentElement).getPropertyValue('--text-dim').trim() || '#a7b1c9',
+        ),
         transparent: true,
         opacity: 0.5,
       })
@@ -203,6 +218,19 @@ export default function PointCloud() {
           ]),
       )
       for (const g of tailGeos) group.add(new THREE.Line(g, tailMat))
+
+      // Re-skin on theme swap: recolor all points from the stored risk values
+      // with the token ramp (theme-aware), and refresh the axis tail color.
+      const onTheme = () => {
+        RAMP = rampFromTokens()
+        for (let i = 0; i < n; i++) riskColor(vals[i * 4 + 3], col, i * 3)
+        colAttr.needsUpdate = true
+        tailMat.color.set(
+          getComputedStyle(document.documentElement).getPropertyValue('--text-dim').trim() || '#a7b1c9',
+        )
+      }
+      window.addEventListener('app-theme', onTheme)
+      cleanups.push(() => window.removeEventListener('app-theme', onTheme))
 
       const resize = () => {
         const w = host.clientWidth

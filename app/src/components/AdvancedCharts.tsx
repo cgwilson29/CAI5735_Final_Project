@@ -3,7 +3,7 @@ import * as d3 from 'd3'
 
 import type { AppData, ModelMeta } from '../data/appData'
 import { decodeTestProbs } from '../data/testProbs'
-import { cssVar, withAlpha } from '../lib/theme'
+import { cssVar, useThemeVersion, withAlpha } from '../lib/theme'
 
 type ChartJsModule = typeof import('chart.js')
 type ChartInstance = import('chart.js').Chart
@@ -36,6 +36,8 @@ export default function AdvancedCharts({
   const [prSize, setPrSize] = useState({ w: 0, h: 0 })
 
   const model = models.find((m) => m.id === activeId) ?? models[0]
+
+  const themeVersion = useThemeVersion()
 
   // chart.js lazy-loads the first time the (collapsed-by-default) card is
   // opened and scrolled into view.
@@ -186,7 +188,7 @@ export default function AdvancedCharts({
     cg.append('text').attr('transform', 'rotate(-90)').attr('x', -ih / 2).attr('y', -28)
       .attr('text-anchor', 'middle').attr('fill', dim).style('font-size', '10px')
       .text('Observed rate')
-  }, [calib, model, calibSize])
+  }, [calib, model, calibSize, themeVersion])
 
   // ---- precision-recall panel (D3) ----
   useEffect(() => {
@@ -244,7 +246,7 @@ export default function AdvancedCharts({
       .attr('fill', dim).style('font-size', '10px').text('Recall')
     pg.append('text').attr('transform', 'rotate(-90)').attr('x', -ih / 2).attr('y', -28)
       .attr('text-anchor', 'middle').attr('fill', dim).style('font-size', '10px').text('Precision')
-  }, [pr, model, threshold, prSize])
+  }, [pr, model, threshold, prSize, themeVersion])
 
   // ---- probability histogram (chart.js, lazy) ----
   useEffect(() => {
@@ -317,7 +319,7 @@ export default function AdvancedCharts({
       chartRef.current?.destroy()
       chartRef.current = null
     }
-  }, [lib, model, decoded])
+  }, [lib, model, decoded, themeVersion])
 
   return (
     <div className="adv" ref={hostRef}>

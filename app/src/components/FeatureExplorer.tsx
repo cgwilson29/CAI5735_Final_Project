@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import type { AppData, FeatureMeta } from '../data/appData'
+import { useThemeVersion } from '../lib/theme'
 
 /**
  * Interactive feature explorer (plan §4.3): all 21 predictors with their
@@ -54,6 +55,7 @@ export default function FeatureExplorer({ data }: { data: AppData }) {
     [features],
   )
   const defaultSel = sorted.length ? sorted[0].i : 0
+  const themeVersion = useThemeVersion()
   const [sel, setSel] = useState<number | null>(null)
   const selIdx = sel ?? defaultSel
   const selF = features[selIdx]
@@ -156,7 +158,7 @@ export default function FeatureExplorer({ data }: { data: AppData }) {
       chartRef.current?.destroy()
       chartRef.current = null
     }
-  }, [lib, sorted])
+  }, [lib, sorted, themeVersion])
 
   // Selection → highlight (deps: selIdx). Runs after the chart exists.
   useEffect(() => {
@@ -168,7 +170,7 @@ export default function FeatureExplorer({ data }: { data: AppData }) {
       return k.f.corr >= 0 ? hexToRgba(cssVar('--risk', '#f97316'), a) : hexToRgba(cssVar('--safe', '#38bdf8'), a)
     })
     chart.update('none')
-  }, [lib, selIdx, sorted])
+  }, [lib, selIdx, sorted, themeVersion])
 
   const groups = useMemo(() => {
     const map = new Map<FeatureMeta['role'], FeatureMeta[]>()
