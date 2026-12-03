@@ -75,8 +75,8 @@ const STEPS: StepSpec[] = [
     target: 'chat-fab',
     alt: 'explore-btn',
     on: 'top',
-    title: 'Ask anything',
-    text: 'Curious about the data, the models, or any of the statistics? The built-in assistant answers in your own words — it runs entirely in your browser, and your messages never leave the page.',
+    title: 'Ask Islet',
+    text: 'Curious about the data, the models, or any of the statistics? Islet answers in your own words — it runs entirely in your browser, and your messages never leave the page.',
   },
 ]
 

@@ -181,7 +181,7 @@ export async function buildSystemPrompt(): Promise<string> {
   const sub = `${Math.min(...aurocs).toFixed(3)}–${Math.max(...aurocs).toFixed(3)}`
 
   return (
-    `You are the built-in assistant inside an academic web app for the CAI 5735 final project ` +
+    `You are Islet, the built-in assistant inside an academic web app for the CAI 5735 final project ` +
     `by ${d.project.team.join(' and ')}. The app: ${d.project.title}.\n\n` +
     `Research question: ${d.project.rq}\n\n` +
     `Dataset facts (use these exactly, never invent others):\n` +
@@ -286,12 +286,17 @@ const QAS: QA[] = [
   {
     q: 'How do I make a model answer me?',
     keywords: ['load', 'loading', 'wait', 'slow', 'progress', 'webgpu', 'browser'],
-    a: 'The first message triggers a one-time model download (your browser caches it). The 3B model is the default; if your connection would make it take more than 20 seconds, the assistant automatically serves the smaller 1.5B model and upgrades when the 3B finishes. Without WebGPU it falls back to an offline knowledge base.',
+    a: 'The first message triggers a one-time model download (your browser caches it). The 3B model is the default; if your connection would make it take more than 20 seconds, I automatically serve the smaller 1.5B model and upgrade when the 3B finishes. Without WebGPU — or on some browsers whose WebGPU limits are too low, notably Firefox — I fall back to an offline knowledge base.',
   },
   {
     q: 'Who made this?',
     keywords: ['who', 'team', 'author', 'made', 'built', 'kari', 'cameron'],
     a: 'Karissa Kocourek and Cameron Wilson, for CAI 5735. Every number on the page comes from the verified marimo notebook (seed 42) — the app displays and interacts, it never retrains.',
+  },
+  {
+    q: 'Which browsers are supported?',
+    keywords: ['browser', 'chrome', 'safari', 'edge', 'firefox', 'supported', 'webgpu'],
+    a: 'The in-browser model needs WebGPU with a modern capability set — best on recent Chrome, Safari, or Edge. On some browsers (notably Firefox) the GPU limits can be too low for the runtime, in which case Islet answers from the verified project facts instead.',
   },
 ]
 
@@ -329,7 +334,7 @@ export function offlineAnswer(question: string, note: string): string {
 export function offlineNote(status: EngineStatus): string {
   switch (status.phase) {
     case 'offline':
-      return 'This browser has no WebGPU, so I am in offline-knowledge mode — answering from the project facts, not a model.'
+      return 'This browser has no usable WebGPU device, so I am in offline-knowledge mode — answering from the project facts, not a model. For full in-browser answers, Chrome, Safari, or Edge are the preferred browsers.'
     case 'loading':
       return 'The model is still loading; I am answering from the project facts in the meantime.'
     default:

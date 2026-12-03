@@ -22,7 +22,7 @@ import { recognitionSupported, startRecognition } from '../lib/voice'
 import type { MLCEngine } from '@mlc-ai/web-llm'
 
 /**
- * In-browser assistant (plan §7C): a floating button opens a slide-over
+ * In-browser assistant “Islet” (plan §7C): a floating button opens a slide-over
  * panel. Answers come from a WebLLM engine running on WebGPU (3B default,
  * auto-fallback to 1.5B when the load would exceed 20 s), or — while it
  * loads, and on browsers without WebGPU — from an offline knowledge base
@@ -160,7 +160,8 @@ export default function ChatPanel() {
           setStatus({ phase: 'offline' })
           pushSystem(
             `The model could not be loaded${detail ? ` (${detail})` : ''}, so I am staying in ` +
-              'offline-knowledge mode — answering from the verified project facts.',
+              'offline-knowledge mode — answering from the verified project facts. Model loading works' +
+              'best on Chrome, Safari, or Edge.',
           )
         }
       })
@@ -261,7 +262,7 @@ export default function ChatPanel() {
     abort.current = ctrl
     let full = ''
     try {
-      const sys = digest.current ?? 'You are a concise assistant for a health-data machine-learning project app.'
+      const sys = digest.current ?? 'You are Islet, a concise assistant for a health-data machine-learning project app.'
       const msgs: ChatMessage[] = [
         { role: 'system', content: sys },
         ...history.current.slice(-8),
@@ -339,7 +340,7 @@ export default function ChatPanel() {
         type="button"
         className={`chat-fab${open ? ' chat-fab--open' : ''}`}
         onClick={toggle}
-        aria-label={open ? 'Close the assistant' : 'Open the assistant'}
+        aria-label={open ? 'Close Islet' : 'Open Islet'}
         aria-expanded={open}
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -357,12 +358,12 @@ export default function ChatPanel() {
       <div
         className={`chat${open ? ' chat--open' : ''}`}
         role="dialog"
-        aria-label="Project assistant"
+        aria-label="Islet — project assistant"
         aria-hidden={!open}
       >
         <div className="chat__head">
           <div className="chat__idblock">
-            <h3 className="chat__title">Ask the app</h3>
+            <h3 className="chat__title">Ask Islet</h3>
             {statusLabel(status, mode) ? (
               <span className={`chat__status chat__status--${status.phase}`} aria-live="polite">
                 {statusLabel(status, mode)}
@@ -400,7 +401,7 @@ export default function ChatPanel() {
                 {speakOn ? '🔊' : '🔇'}
               </button>
             ) : null}
-            <button type="button" className="icon-btn" aria-label="Close the assistant" onClick={toggle}>
+            <button type="button" className="icon-btn" aria-label="Close Islet" onClick={toggle}>
               ✕
             </button>
           </div>
@@ -474,7 +475,8 @@ export default function ChatPanel() {
         </div>
 
         <p className="chat__disclaimer">
-          Runs entirely in your browser · answers may be wrong — the notebook is the source of truth
+          Runs entirely in your browser · best on Chrome, Safari, or Edge · answers may be wrong —
+          the notebook is the source of truth
         </p>
       </div>
     </>
