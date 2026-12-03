@@ -6,7 +6,7 @@ development of the notebook and code, with Cameron finalizing the code; both —
 web-app development and testing. All development used Bionic (LM Studio) with a
 local Qwen3.8 27B on a MacBook Pro (M5 Max, 128 GB unified memory).
 
-**Links:** [Interactive app (GitHub Pages)](<https://cgwilson29.github.io/CAI5735_Final_Project/>) · [Marimo notebook](https://github.com/cgwilson29/CAI5735_Final_Project/blob/main/cdc_diabetes_analysis.py)
+**Links:** [Interactive app (GitHub Pages)](<https://cgwilson29.github.io/CAI5735_Final_Project/>) · [Marimo notebook](https://github.com/cgwilson29/CAI5735_Final_Project/blob/main/cdc_diabetes_analysis.py) · [5-minute walkthrough video](https://youtu.be/kNLgj0SsQPg)
 
 ## Question
 
@@ -121,5 +121,5 @@ committed dataset, and both authors reviewed every cell; the final wording is ou
 - **GitHub repository:** https://github.com/cgwilson29/CAI5735_Final_Project (also provided in the discussion post)
 - **Marimo notebook:** [cdc_diabetes_analysis.py](https://github.com/cgwilson29/CAI5735_Final_Project/blob/main/cdc_diabetes_analysis.py) — the full analysis, in-repo; Canvas copy: `[link / PDF — to be added]`
 - **Interactive app (GitHub Pages):** <https://cgwilson29.github.io/CAI5735_Final_Project/>
-- **Video (~5 min, public YouTube):** `[link — to be added]` (filming script: `VIDEO_SCRIPT.md`)
+- **Video (~5 min, public YouTube):** <https://youtu.be/kNLgj0SsQPg> (filming script: `VIDEO_SCRIPT.md`)
 - **Discussion post (one member):** `[link — to be added]`

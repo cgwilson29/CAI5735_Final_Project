@@ -4,11 +4,12 @@
  */
 
 /**
- * YouTube ID of the ~5-minute walkthrough video (upload → unlisted → paste
- * the id here). Empty string = the Explore modal shows "coming soon" for the
- * video option; the interactive tour remains available either way.
+ * YouTube ID of the ~5-minute walkthrough video (public: https://youtu.be/kNLgj0SsQPg
+ * — "CAI5735 Final Project Demo"). Non-empty = the Explore modal embeds the player
+ * (youtube-nocookie, muted start); empty string = "coming soon" for the video option.
+ * The interactive tour remains available either way.
  */
-export const VIDEO_YOUTUBE_ID = ''
+export const VIDEO_YOUTUBE_ID: string = 'kNLgj0SsQPg'
 
 /**
  * Delay before auto-opening the Explore modal on a FIRST visit (once per
