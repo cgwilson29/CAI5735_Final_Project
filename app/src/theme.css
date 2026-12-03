@@ -31,6 +31,7 @@
   --risk: #f97316;        /* warm orange — flagged / positive class */
   --risk-strong: #ef4444; /* warm red — high risk */
   --safe: #38bdf8;        /* cool blue — not flagged / negative class */
+  --safe-deep: #0ea5e9;    /* deep blue — cloud ramp low end (denser mass) */
   --good: #34d399;
   --warn: #fbbf24;
 
@@ -77,5 +78,6 @@
   --text-faint: #67738e;
   --accent-soft: rgba(45, 212, 191, 0.2);
   --accent-grad: linear-gradient(120deg, #0d9488 10%, #7c3aed 90%);
+  --safe-deep: #0284c7;
   color-scheme: light;
 }

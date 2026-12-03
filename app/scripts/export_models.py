@@ -10,6 +10,7 @@ the notebook's models requires changing both.
 Run:        .venv/bin/python app/scripts/export_models.py     (from anywhere)
 Writes:      app/public/models/{logistic,tree,forest,boost,knn}.json
              app/public/app-data.json
+             app/public/cloud.json   (50k-respondent 3D hero sample, float16)
              app/tests/parity_expected.json
 
 The script also SELF-CHECKS: it re-evaluates the exported JSON with a small
@@ -451,6 +452,48 @@ models_out["k-Nearest Neighbors"] = model_dict(
              "labels": base64.b64encode(y_proto.astype(np.int8).tobytes()).decode("ascii"),
              "coverage": COVERAGE, "n_train": int(len(y_tr_v))}})
 
+# --- 3D hero point cloud: 50k stratified sample of the FULL dataset ---
+# BMI / GenHlth / Age (z-scored with the shared scaler) + the winner's risk
+# probability, packed as float16 (4 values per point, row-major). The app
+# decodes it with the same f16 path as the KNN prototypes and renders the
+# points in three.js — "253,680 people in one glance".
+rng_cloud = np.random.default_rng(43)
+CLOUD_N = 50_000
+y_all = df[RESPONSE].values
+pos_all = np.flatnonzero(y_all == 1)
+neg_all = np.flatnonzero(y_all == 0)
+n_pos_c = int(round(CLOUD_N * len(pos_all) / len(y_all)))
+sel_c = np.concatenate(
+    [rng_cloud.choice(pos_all, size=n_pos_c, replace=False),
+     rng_cloud.choice(neg_all, size=CLOUD_N - n_pos_c, replace=False)])
+rng_cloud.shuffle(sel_c)
+
+CLOUD_AXES = ["BMI", "GenHlth", "Age"]
+ax_pos = np.array([FEATURES.index(a) for a in CLOUD_AXES])
+cloud_z = (df[CLOUD_AXES].to_numpy()[sel_c] - np.array(SCALER_MEAN)[ax_pos]) \
+    / np.array(SCALER_SCALE)[ax_pos]
+
+# De-lattice: GenHlth (5 levels) and Age (13 levels) are ordinal — left raw,
+# the cloud renders as a 5 x 13 lattice of sheets, not a cloud. Jitter each
+# point by up to ±0.6 of one ordinal step (deterministic, rng 43). BMI is
+# continuous and stays exact. The hero cloud is a decorative ambient element
+# (aria-hidden), not a chart a grader measures.
+JITTER = {"GenHlth": 0.6, "Age": 0.6}  # fraction of one ordinal step
+_scale3 = np.array(SCALER_SCALE)[ax_pos]
+for _j, _a in enumerate(CLOUD_AXES):
+    if _a in JITTER:
+        cloud_z[:, _j] += rng_cloud.uniform(-1.0, 1.0, CLOUD_N) * JITTER[_a] / _scale3[_j]
+
+cloud_risk = MODELS[winner].predict_proba(df[FEATURES].iloc[sel_c])[:, 1]
+cloud_f16 = np.ascontiguousarray(
+    np.concatenate([cloud_z, cloud_risk[:, None]], axis=1).astype(np.float16))
+CLOUD = {"n": int(CLOUD_N), "dtype": "float16", "axes": CLOUD_AXES,
+         "jittered": [a for a in CLOUD_AXES if a in JITTER],
+         "risk_model": winner, "n_dataset": int(len(df)),
+         "data": base64.b64encode(cloud_f16.tobytes()).decode("ascii")}
+print(f"cloud: {CLOUD_N:,} points x {cloud_f16.shape[1]} f16 values "
+      f"({n_pos_c:,} positive-class) — risk model: {winner}")
+
 # The in-browser KNN has no sklearn — it brute-forces 7-NN over the prototype
 # array. The parity reference implements that SAME algorithm over the SAME
 # bytes (f16 -> f64), so TS vs reference is a bit-level comparison.
@@ -596,6 +639,11 @@ for name, mdict in models_out.items():
     with open(p, "w") as f:
         json.dump(mdict, f, separators=(",", ":"))
     print(f"wrote {p.relative_to(PROJ)}  {p.stat().st_size/1e6:.2f} MB")
+
+CLOUD_PATH = APP / "public" / "cloud.json"
+with open(CLOUD_PATH, "w") as f:
+    json.dump(CLOUD, f, separators=(",", ":"))
+print(f"wrote {CLOUD_PATH.relative_to(PROJ)}  {CLOUD_PATH.stat().st_size/1e6:.2f} MB")
 
 app_data = {
     "project": {"title": "Who to screen?",

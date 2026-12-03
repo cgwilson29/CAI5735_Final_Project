@@ -717,3 +717,455 @@ h3 {
   gap: 12px;
   margin-top: 20px;
 }
+
+/* ============================================================================
+   M3 — hero point cloud, dataset stats, class balance, feature explorer
+   ========================================================================== */
+
+/* The hero content column never blocks the cloud's drag surface; only the
+   interactive bits re-enable pointer events. */
+.hero__inner {
+  pointer-events: none;
+}
+
+.hero__inner .btn {
+  pointer-events: auto;
+}
+
+.hero__cloud-host {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__cloud {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+
+.hero__cloud:active {
+  cursor: grabbing;
+}
+
+.hero__hint {
+  position: absolute;
+  right: 20px;
+  bottom: 16px;
+  pointer-events: none;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 5px 12px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  animation: hint-in 900ms var(--ease) 400ms forwards;
+}
+
+@keyframes hint-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__hint {
+    animation-duration: 1ms;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero__hint {
+    display: none;
+  }
+}
+
+/* ---- dataset: stats strip ---- */
+.dataset__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 0 0 4px;
+  padding: 0;
+}
+
+.dataset__stats > div {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+}
+
+.dataset__stats dt {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-faint);
+}
+
+.dataset__stats dd {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .dataset__stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---- class balance ---- */
+.balance__bar {
+  display: flex;
+  height: 46px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.balance__seg {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+
+.balance__seg--safe {
+  background: color-mix(in srgb, var(--safe) 82%, transparent);
+}
+
+.balance__seg--risk {
+  background: color-mix(in srgb, var(--risk) 88%, transparent);
+}
+
+.balance__seglabel {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.balance__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  color: var(--text-dim);
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.dot--safe {
+  background: var(--safe);
+}
+
+.dot--risk {
+  background: var(--risk);
+}
+
+/* ---- feature explorer ---- */
+.explorer__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 14px;
+}
+
+.explorer__head .card__title {
+  margin-bottom: 0;
+}
+
+.explorer__hint {
+  font-size: 12.5px;
+  color: var(--text-faint);
+}
+
+.explorer__hint code {
+  color: var(--text-dim);
+}
+
+.explorer__chartwrap {
+  position: relative;
+  height: 400px;
+  margin-bottom: 20px;
+}
+
+.explorer__below {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .explorer__below {
+    grid-template-columns: 1fr;
+  }
+
+  .explorer__chartwrap {
+    height: 340px;
+  }
+}
+
+.feat-group__label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  margin: 14px 0 6px;
+}
+
+.feat-group:first-child .feat-group__label {
+  margin-top: 0;
+}
+
+.feat-group__label--condition {
+  color: var(--risk);
+}
+
+.feat-group__label--lifestyle {
+  color: var(--good);
+}
+
+.feat-group__label--access {
+  color: var(--warn);
+}
+
+.feat-group__label--demographic {
+  color: var(--accent);
+}
+
+.feat-row {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) 88px 52px;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 4.5px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.feat-row:hover,
+.feat-row:focus-visible,
+.feat-row.is-sel {
+  background: var(--surface-raised);
+  border-color: var(--border-strong);
+  color: var(--text);
+  outline: none;
+}
+
+.feat-row__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.feat-row__dot--pos {
+  background: var(--risk);
+}
+
+.feat-row__dot--neg {
+  background: var(--safe);
+}
+
+.feat-row__name {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.feat-row__bar {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.feat-row__barfill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.feat-row__corr {
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  color: var(--text-faint);
+  text-align: right;
+}
+
+/* role chips (also reusable in M4/M5) */
+.chip--condition::before,
+.chip--lifestyle::before,
+.chip--access::before,
+.chip--demographic::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.chip--condition::before {
+  background: var(--risk);
+}
+
+.chip--lifestyle::before {
+  background: var(--good);
+}
+
+.chip--access::before {
+  background: var(--warn);
+}
+
+.chip--demographic::before {
+  background: var(--accent);
+}
+
+/* detail card */
+.feat-detail {
+  align-self: start;
+  padding: 18px 20px;
+}
+
+.feat-detail__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.feat-detail__name {
+  margin: 0;
+  font-size: 19px;
+}
+
+.feat-detail__meaning {
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.feat-detail__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+  margin: 0 0 14px;
+}
+
+.feat-detail__stats dt {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-faint);
+}
+
+.feat-detail__stats dd {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.feat-detail__val--safe {
+  color: var(--safe);
+}
+
+.feat-detail__val--risk {
+  color: var(--risk);
+}
+
+.feat-detail__corr {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin: 0;
+  font-size: 13.5px;
+}
+
+/* ---- hero: readability scrim (between the cloud and the content column) ---- */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      96deg,
+      color-mix(in srgb, var(--bg) 70%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 42%, transparent) 34%,
+      color-mix(in srgb, var(--bg) 18%, transparent) 58%,
+      transparent 80%
+    ),
+    linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--bg) 55%, transparent) 0%,
+      transparent 22%
+    );
+}
+
+/* ---- hero: glass content card + projected axis labels (visual round 2) ---- */
+.hero__panel {
+  max-width: 790px;
+  padding: clamp(24px, 4vw, 40px) clamp(24px, 4.5vw, 48px);
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 30px 80px -30px rgba(2, 6, 15, 0.65);
+}
+
+@media (max-width: 640px) {
+  .hero__panel {
+    max-width: 100%;
+  }
+}
+
+.hero__axis-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  white-space: nowrap;
+  padding: 2.5px 9px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--bg) 58%, transparent);
+  opacity: 0;
+  transition: opacity 300ms var(--ease);
+  will-change: transform;
+}

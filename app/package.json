@@ -13,8 +13,11 @@
     "parity": "node scripts/parity_test.mjs"
   },
   "dependencies": {
+    "@types/three": "^0.187.0",
+    "chart.js": "^4.6.2",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

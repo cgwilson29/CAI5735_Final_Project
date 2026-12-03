@@ -1,7 +1,12 @@
+import { lazy, Suspense } from 'react'
+
+const PointCloud = lazy(() => import('../components/PointCloud'))
+
 /**
  * Hero — title, one-line RQ, CTAs, and the verified headline numbers.
- * The three.js 50k-respondent point cloud mounts into `.hero__viz` at M3
- * (auto-degrading to the CSS gradient below on low FPS / no WebGL).
+ * The three.js 50k-respondent point cloud (M3) mounts into `.hero__viz`:
+ * lazy chunk after first paint, auto-orbit + drag, and it degrades to the
+ * CSS gradient below on low FPS / no WebGL / mobile.
  */
 export default function Hero({ onTakeTour }: { onTakeTour: () => void }) {
   const jumpToPlayground = () => {
@@ -13,8 +18,14 @@ export default function Hero({ onTakeTour }: { onTakeTour: () => void }) {
     <section id="hero" className="section hero" aria-labelledby="hero-title">
       <div className="hero__bg" aria-hidden="true" />
       <div className="hero__grid" aria-hidden="true" />
-      <div className="hero__viz" aria-hidden="true" />
+      <div className="hero__viz" aria-hidden="true">
+        <Suspense fallback={null}>
+          <PointCloud />
+        </Suspense>
+      </div>
+      <div className="hero__scrim" aria-hidden="true" />
       <div className="hero__inner">
+        <div className="hero__panel">
         <span className="eyebrow">CAI 5735 · Final Project</span>
         <h1 className="hero__title" id="hero-title">
           Who to <span className="grad">screen</span>?
@@ -51,6 +62,7 @@ export default function Hero({ onTakeTour }: { onTakeTour: () => void }) {
           Every number on this page comes from the verified notebook run (seed 42). The app
           displays and interacts — it never retrains.
         </p>
+        </div>
       </div>
     </section>
   )

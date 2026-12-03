@@ -46,8 +46,11 @@ export function base64ToBytes(b64: string): Uint8Array {
     o += bin.length
     i += CHUNK
   }
-  // atob pads the last chunk; trim to the exact length
-  return out.subarray(0, (b64.length * 3) / 4 | 0)
+  // `o` is the exact decoded byte count: atob emits no bytes for '='
+  // padding, so a padded final group contributes fewer than 3 bytes. (The
+  // `(length*3)/4` heuristic only holds for unpadded input — e.g. the 400,000
+  // byte cloud blob, which is 3k+1 and carries one '=' of padding.)
+  return out.subarray(0, o)
 }
 
 /**
