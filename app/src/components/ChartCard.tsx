@@ -15,6 +15,7 @@ export default function ChartCard({
   onToggle,
   table,
   children,
+  id,
 }: {
   title: string
   subtitle?: string
@@ -22,12 +23,13 @@ export default function ChartCard({
   onToggle: () => void
   table?: ReactNode
   children: ReactNode
+  id?: string
 }) {
   const [asTable, setAsTable] = useState(false)
   const bodyId = useId()
 
   return (
-    <article className={`chartcard${open ? '' : ' chartcard--closed'}`}>
+    <article id={id} className={`chartcard${open ? '' : ' chartcard--closed'}`}>
       <header className="chartcard__head">
         <button
           type="button"

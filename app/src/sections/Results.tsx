@@ -75,7 +75,7 @@ export default function Results() {
       {data && winner ? (
         <>
           <div className="grid-2 results__top">
-            <div className="card">
+            <div className="card" id="tour-headline">
               <h3 className="card__title">The headline</h3>
               <div className="hero__stats" style={{ gap: '16px 40px' }}>
                 <div>

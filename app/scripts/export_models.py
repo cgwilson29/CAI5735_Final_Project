@@ -292,6 +292,7 @@ print(f"test_probs: {TP_N:,} rows ({n_pos_t:,} positive, base rate "
 aucs = {n: roc_auc_score(y_test_v, PROBS[n]) for n in MODELS}
 winner = max(aucs, key=aucs.get)
 prob_w = PROBS[winner]
+thr_w = models_data[[m["name"] for m in models_data].index(winner)]["youden"]["threshold"]
 
 core_feats = [c for c in FEATURES if c not in ACCESS]
 pipe_core = clone(MODELS[winner])
@@ -369,6 +370,24 @@ print("\n=== new respondents (all models) ===")
 for name, pipe in MODELS.items():
     p = pipe.predict_proba(new_patients)[:, 1]
     print(f"{name:24s} high-risk P={p[0]:.3f}  low-risk P={p[1]:.3f}")
+
+# --------------------------------------------------------------------------
+# Playground personas (plan §6): the two synthetic demo respondents (verbatim
+# from the notebook) + one REAL held-out test respondent whose winner
+# probability lands closest to the Youden-J threshold — the "ambiguous"
+# profile that best teaches what the threshold does.
+# --------------------------------------------------------------------------
+i_mid = int(np.argmin(np.abs(prob_w - thr_w)))
+personas = [
+    {"id": "high", "name": "Older, high-risk",
+     "x": [float(v) for v in new_patients.iloc[0].values]},
+    {"id": "low", "name": "Younger, low-risk",
+     "x": [float(v) for v in new_patients.iloc[1].values]},
+    {"id": "mid", "name": "A real respondent, near the threshold",
+     "x": [float(v) for v in X_test_v[i_mid]]},
+]
+print(f"persona mid: test row {i_mid}, P({winner})={prob_w[i_mid]:.4f} "
+      f"(Youden-J {thr_w:.4f})")
 
 # --------------------------------------------------------------------------
 # Model serialization
@@ -652,7 +671,6 @@ p_full = MODELS["k-Nearest Neighbors"].predict_proba(X_test.iloc[sample_idx])[:,
 z64, _ = standardize(X_test.values[sample_idx])
 p_rep = np.array([knn_reference(z) for z in z64])
 diff = np.abs(p_full - p_rep)
-thr_w = models_data[[m["name"] for m in models_data].index(winner)]["youden"]["threshold"]
 knn_replica_quality = {
     "n_prototypes": int(N_PROTO),
     "mean_abs_prob_diff_vs_full": R(float(diff.mean())),
@@ -721,12 +739,7 @@ app_data = {
     "access_sensitivity": access_data,
     "subgroups": subgroups,
     "knn_replica": knn_replica_quality,
-    "demo_patients": [
-        {"name": "Older high-risk",
-         "x": [float(v) for v in new_patients.iloc[0].values]},
-        {"name": "Younger low-risk",
-         "x": [float(v) for v in new_patients.iloc[1].values]},
-    ],
+    "personas": personas,
 }
 with open(APP / "public" / "app-data.json", "w") as f:
     json.dump(app_data, f, separators=(",", ":"))

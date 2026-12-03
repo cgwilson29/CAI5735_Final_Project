@@ -119,7 +119,13 @@ export interface KnnReplicaMeta {
   verdict_agreement_at_youden?: number
 }
 
-export interface DemoPatient {
+/**
+ * Playground personas (plan §6): the two synthetic demo respondents (verbatim
+ * from the notebook) + one real held-out respondent whose winner probability
+ * sits on the Youden-J threshold.
+ */
+export interface Persona {
+  id: string
   name: string
   x: number[]
 }
@@ -137,7 +143,7 @@ export interface AppData {
   access_sensitivity: AccessSensitivity
   subgroups: SubgroupCell[]
   knn_replica: KnnReplicaMeta
-  demo_patients: DemoPatient[]
+  personas: Persona[]
 }
 
 let promise: Promise<AppData> | null = null

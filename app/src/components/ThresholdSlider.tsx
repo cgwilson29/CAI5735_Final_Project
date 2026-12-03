@@ -40,17 +40,19 @@ export default function ThresholdSlider({
   value,
   onChange,
   youden,
+  id,
 }: {
   value: number
   onChange: (v: number) => void
   youden: number
+  id?: string
 }) {
   const presets = useMemo(() => thresholdPresets(youden), [youden])
   const active =
     presets.find((p) => Math.abs(p.value - value) < 0.004) ?? null
 
   return (
-    <div className="thr">
+    <div className="thr" id={id}>
       <div className="thr__row">
         <label className="thr__label" htmlFor="thr-range">
           Decision threshold

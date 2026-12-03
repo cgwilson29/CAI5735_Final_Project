@@ -1908,6 +1908,668 @@ h3 {
   font-size: 13px;
 }
 
+/* ============================================================================
+   M5 · Playground — 21-input form, personas, live five-model verdicts
+   ========================================================================== */
+
+.pg {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* ---- form column ---- */
+.pg__form {
+  display: grid;
+  gap: 16px;
+}
+
+.pg__formhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pg__formhead .card__title {
+  margin-bottom: 0;
+}
+
+.pg__personas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.persona {
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease);
+}
+
+.persona:hover {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: var(--accent-soft);
+}
+
+.pg__group {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-soft);
+}
+
+.pg__grouplabel {
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.pg__inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+}
+
+/* binary toggle input */
+.fbin {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.fbin__sw {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 22px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.fbin__knob {
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  transform: translateY(-50%);
+  transition:
+    transform var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease);
+}
+
+.fbin__sw--on {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.fbin__sw--on .fbin__knob {
+  background: var(--accent);
+  transform: translateY(-50%) translateX(18px);
+}
+
+.fbin__text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.fbin__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fbin__meaning {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--text-faint);
+}
+
+/* numeric / ordinal input */
+.fnum {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.fnum__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fnum__val {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fnum__range {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ---- output column ---- */
+.pg__out {
+  display: grid;
+  gap: 16px;
+}
+
+.pg__thr {
+  display: grid;
+  gap: 9px;
+}
+
+.pg__models {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.pg__model {
+  display: grid;
+  grid-template-columns: minmax(112px, auto) minmax(0, 1fr) minmax(128px, auto);
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-soft);
+}
+
+.pg__mname {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.pg__mname .chipcard__badge {
+  margin-left: 8px;
+}
+
+.pg__bar {
+  position: relative;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--text-faint) 22%, transparent);
+}
+
+.pg__barfill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--radius-pill);
+  transition: width var(--dur-med) var(--ease);
+}
+
+.pg__barthr {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--text);
+  opacity: 0.7;
+}
+
+.pg__pval {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+}
+
+.pg__verdict {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--safe) 45%, transparent);
+  color: var(--safe);
+  background: color-mix(in srgb, var(--safe) 12%, transparent);
+}
+
+.pg__verdict--flag {
+  border-color: color-mix(in srgb, var(--risk) 45%, transparent);
+  color: var(--risk);
+  background: color-mix(in srgb, var(--risk) 12%, transparent);
+}
+
+.pg__verdictcard {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+}
+
+.pg__verdictcard p {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.pg__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pg__loading {
+  min-height: 2.5em;
+  font-size: 13.5px;
+  font-style: italic;
+  color: var(--text-faint);
+}
+
+.pg__footnote {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--text-faint);
+}
+
+/* ============================================================================
+   M5 · Guided tour (Shepherd 16) — theme match.
+   Shepherd's theme.css ships with the lazy tour chunk and sets its design
+   tokens on the tour elements themselves; these overrides win on specificity
+   and keep the popup in the app's palette (teal accent, navy surface).
+   ========================================================================== */
+
+:root[data-theme='dark'] .shepherd-element,
+:root[data-theme='dark'] .shepherd-modal-overlay-container,
+:root[data-theme='dark'] .shepherd-target {
+  --shepherd-accent: var(--accent);
+  --shepherd-on-accent: #071018;
+  --shepherd-ink: var(--text);
+  --shepherd-muted: var(--text-dim);
+  --shepherd-surface: rgba(16, 24, 42, 0.97);
+  --shepherd-line: var(--border-strong);
+  --shepherd-shade: #020409;
+  --shepherd-color-scheme: dark;
+}
+
+:root[data-theme='light'] .shepherd-element,
+:root[data-theme='light'] .shepherd-modal-overlay-container,
+:root[data-theme='light'] .shepherd-target {
+  --shepherd-accent: #0d9488;
+  --shepherd-on-accent: #ffffff;
+  --shepherd-ink: #0f172a;
+  --shepherd-muted: #46536e;
+  --shepherd-surface: rgba(255, 255, 255, 0.97);
+  --shepherd-line: rgba(15, 23, 42, 0.24);
+  --shepherd-shade: #0f172a;
+  --shepherd-color-scheme: light;
+}
+
+/* ---- Explore modal: video view ---- */
+.modal__video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #000;
+}
+
+.modal__video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ============================================================================
+   M5 · Chat — FAB + slide-over panel (WebLLM / offline knowledge base)
+   ========================================================================== */
+
+.chat-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  background: var(--accent-grad);
+  color: #071018;
+  cursor: pointer;
+  box-shadow: 0 14px 34px -12px color-mix(in srgb, var(--accent-b) 70%, transparent);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.chat-fab svg {
+  width: 24px;
+  height: 24px;
+}
+
+.chat-fab:hover {
+  transform: translateY(-2px);
+}
+
+.chat-fab--open {
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.chat {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 130;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  gap: 10px;
+  width: min(420px, calc(100vw - 32px));
+  height: 100dvh;
+  padding: 16px 18px 12px;
+  border-left: 1px solid var(--border);
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  background: color-mix(in srgb, var(--bg-soft) 88%, #05080f);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transform: translateX(105%);
+  opacity: 0;
+  transition:
+    transform var(--dur-med) var(--ease),
+    opacity var(--dur-med) var(--ease);
+  pointer-events: none;
+}
+
+.chat--open {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.chat__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.chat__idblock {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.chat__title {
+  margin: 0;
+  font-size: 16px;
+}
+
+.chat__status {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-faint);
+}
+
+.chat__status--ready {
+  color: var(--good);
+}
+
+.chat__status--offline {
+  color: var(--warn);
+}
+
+.chat__status--error {
+  color: var(--risk);
+}
+
+.chat__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat__modes {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.chip {
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border: 0;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+
+.chip + .chip {
+  border-left: 1px solid var(--border);
+}
+
+.chip--on {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.icon-btn--on {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: var(--accent-soft);
+}
+
+/* download / load progress */
+.chat__progress {
+  display: grid;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-soft);
+}
+
+.chat__load {
+  display: grid;
+  gap: 5px;
+}
+
+.chat__loadrow {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.chat__loadname {
+  font-weight: 650;
+}
+
+.chat__loadmeta {
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.chat__loadbar {
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--text-faint) 22%, transparent);
+  overflow: hidden;
+}
+
+.chat__loadbar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent-grad);
+  transition: width var(--dur-med) var(--ease);
+}
+
+/* messages */
+.chat__msgs {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  overflow-y: auto;
+  padding: 2px;
+  scrollbar-width: thin;
+}
+
+.chat__msg {
+  display: grid;
+  gap: 3px;
+  max-width: 92%;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.chat__msg p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.chat__msg--user {
+  justify-self: end;
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.chat__msg--assistant {
+  justify-self: start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.chat__msg--system {
+  justify-self: center;
+  max-width: 100%;
+  padding: 2px;
+  background: transparent;
+  border: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.chat__note {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* input row */
+.chat__inputrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat__input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 13.5px;
+  padding: 9px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-soft);
+  color: var(--text);
+}
+
+.chat__input:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.chat__mic--live {
+  color: var(--risk);
+  border-color: color-mix(in srgb, var(--risk) 60%, transparent);
+  animation: chat-pulse 1.2s var(--ease) infinite;
+}
+
+@keyframes chat-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--risk) 40%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--risk) 12%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat__mic--live {
+    animation: none;
+  }
+}
+
+.chat__disclaimer {
+  margin: 0;
+  font-size: 10.5px;
+  text-align: center;
+  color: var(--text-faint);
+}
+
+@media (max-width: 480px) {
+  .chat {
+    width: 100vw;
+    border-radius: 0;
+    padding: 14px 14px 10px;
+  }
+
+  .chat-fab {
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
 /* ---- responsive ---- */
 @media (max-width: 980px) {
   .cmp {
@@ -1929,10 +2591,33 @@ h3 {
   .adv__panels {
     grid-template-columns: 1fr;
   }
+
+  .pg {
+    grid-template-columns: 1fr;
+  }
+
+  /* live verdicts first, inputs second — the answer beats the form on narrow screens */
+  .pg__out {
+    order: -1;
+  }
 }
 
 @media (max-width: 560px) {
   .pipeline {
     grid-template-columns: 1fr;
+  }
+
+  .pg__inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .pg__model {
+    grid-template-columns: minmax(92px, auto) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+
+  .pg__pval {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
   }
 }

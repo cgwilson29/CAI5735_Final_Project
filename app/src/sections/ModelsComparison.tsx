@@ -144,7 +144,7 @@ export default function ModelsComparison() {
           <Pipeline data={data} />
 
           <div className="cmp">
-            <aside className="cmp__rail" aria-label="Comparison controls">
+            <aside className="cmp__rail" aria-label="Comparison controls" id="tour-rail">
               <ModelChips
                 models={data.models}
                 selected={sel}
@@ -153,7 +153,7 @@ export default function ModelsComparison() {
                 onToggle={toggleModel}
                 onSolo={onSolo}
               />
-              <ThresholdSlider value={threshold} onChange={setThreshold} youden={youden} />
+              <ThresholdSlider value={threshold} onChange={setThreshold} youden={youden} id="tour-threshold" />
               <button type="button" className="btn btn--ghost btn--sm" onClick={resetView}>
                 Reset view
               </button>
@@ -188,6 +188,7 @@ export default function ModelsComparison() {
                     return (
                       <ChartCard
                         key={c.id}
+                        id={c.id === 'sensspec' ? 'tour-sensspec' : undefined}
                         title={c.title}
                         subtitle={c.subtitle}
                         open={isOpen}

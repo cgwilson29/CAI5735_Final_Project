@@ -13,7 +13,7 @@ export default function ResearchQuestion() {
       lede="The question we answer, the problem behind it, and the honest limits of what a survey can measure."
     >
       <div className="grid-3">
-        <div className="card">
+        <div className="card" id="tour-rq">
           <h3 className="card__title">The question</h3>
           <blockquote className="quote">
             How accurately can self-reported lifestyle, health, and demographic indicators — high

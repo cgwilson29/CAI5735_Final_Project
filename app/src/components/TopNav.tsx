@@ -74,7 +74,7 @@ export default function TopNav({ onExplore }: { onExplore: () => void }) {
             </a>
           ))}
         </div>
-        <button className="btn btn--ghost btn--sm" type="button" onClick={onExplore}>
+        <button className="btn btn--ghost btn--sm" type="button" onClick={onExplore} id="explore-btn">
           ✦ Explore
         </button>
       </div>

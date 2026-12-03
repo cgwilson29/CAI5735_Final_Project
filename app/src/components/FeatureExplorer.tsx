@@ -180,7 +180,7 @@ export default function FeatureExplorer({ data }: { data: AppData }) {
   const maxAbsCorr = Math.max(...features.map((f) => Math.abs(f.corr)))
 
   return (
-    <div className="card explorer" ref={cardRef}>
+    <div className="card explorer" id="tour-explorer" ref={cardRef}>
       <div className="explorer__head">
         <h3 className="card__title">The 21 predictors, ranked by association</h3>
         <span className="explorer__hint">
