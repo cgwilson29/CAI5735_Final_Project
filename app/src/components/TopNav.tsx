@@ -69,7 +69,7 @@ export default function TopNav({ onExplore }: { onExplore: () => void }) {
     <nav className="topnav" aria-label="Sections">
       <div className="topnav__inner">
         <a className="topnav__brand" href="#hero" onClick={(e) => jump(e, 'hero')}>
-          <img src="/favicon.svg" alt="" aria-hidden="true" />
+          <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" aria-hidden="true" />
           CAI&nbsp;5735 <small>· Final Project</small>
         </a>
         <div className="topnav__links">
