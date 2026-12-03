@@ -30,6 +30,8 @@ export interface SplitMeta {
   test_size: number
   stratified: boolean
   seed: number
+  test_pos: number
+  test_neg: number
 }
 
 export interface FeatureMeta {
@@ -94,6 +96,21 @@ export interface AccessSensitivity {
   delta: number
 }
 
+/**
+ * A class-ratio-preserving subsample of the held-out test set, with each
+ * model's predicted probability per row (float16 base64). Powers the
+ * "advanced" charts (calibration, precision-recall, probability
+ * histograms), which the browser recomputes from the rows.
+ */
+export interface TestProbs {
+  n: number
+  n_pos: number
+  dtype: 'float16'
+  models: string[]
+  y: string
+  probs: Record<string, string>
+}
+
 export interface KnnReplicaMeta {
   n_prototypes: number
   mean_abs_prob_diff_vs_full: number
@@ -115,6 +132,7 @@ export interface AppData {
   eda: EdaAggregates
   models: ModelMeta[]
   curves: Record<string, ModelCurves>
+  test_probs: TestProbs
   winner: string
   access_sensitivity: AccessSensitivity
   subgroups: SubgroupCell[]

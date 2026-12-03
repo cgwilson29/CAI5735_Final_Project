@@ -242,13 +242,49 @@ for name, pipe in MODELS.items():
     pred = (p[:, None] >= tg[None, :])   # (samples, thresholds)
     pos_pred = pred[y_test_v == 1, :]
     neg_pred = pred[y_test_v == 0, :]
+    # sensitivity = share of positives with p >= t; specificity = share of
+    # negatives with p < t  (i.e. 1 - the false-positive rate — the model's
+    # >= rule predicts positive at equality, exactly as class_metrics).
     curves[IDS[name]] = {
         "roc": {"fpr": [R(v) for v in fpr[idx]], "tpr": [R(v) for v in tpr[idx]]},
         "thresholds": [R(v) for v in tg],
         "sensitivity": [R(v) for v in pos_pred.mean(axis=0)],
-        "specificity": [R(v) for v in neg_pred.mean(axis=0)],
+        "specificity": [R(v) for v in (1 - neg_pred).mean(axis=0)],
     }
 print(f"curves: {time.time()-t0:.1f}s")
+
+# --------------------------------------------------------------------------
+# Decimated test-set probabilities — raw material for the app's "advanced"
+# charts (calibration, precision-recall, probability histograms). The browser
+# recomputes those curves from the rows, so nothing is pre-aggregated; 8,000
+# rows (class ratio matching the test set; deterministic rng 44) keeps
+# app-data.json well under its 200 kB display budget.
+# --------------------------------------------------------------------------
+t0 = time.time()
+TP_N = 8_000
+rng_tp = np.random.default_rng(44)
+pos_t = np.flatnonzero(y_test_v == 1)
+neg_t = np.flatnonzero(y_test_v == 0)
+n_pos_t = int(round(TP_N * len(pos_t) / len(y_test_v)))
+sel_t = np.concatenate(
+    [rng_tp.choice(pos_t, size=n_pos_t, replace=False),
+     rng_tp.choice(neg_t, size=TP_N - n_pos_t, replace=False)])
+rng_tp.shuffle(sel_t)
+test_probs = {
+    "n": int(TP_N),
+    "n_pos": int(n_pos_t),
+    "dtype": "float16",
+    "models": [IDS[n] for n in MODELS],
+    "y": base64.b64encode(y_test_v[sel_t].astype(np.int8)).decode("ascii"),
+    "probs": {
+        IDS[n]: base64.b64encode(
+            np.ascontiguousarray(PROBS[n][sel_t].astype(np.float16)).tobytes()
+        ).decode("ascii")
+        for n in MODELS
+    },
+}
+print(f"test_probs: {TP_N:,} rows ({n_pos_t:,} positive, base rate "
+      f"{n_pos_t / TP_N:.4f}) + 5 x f16 probabilities  ({time.time()-t0:.1f}s)")
 
 # --------------------------------------------------------------------------
 # Winner + Youden + access sensitivity + subgroups (mirror measure.py)
@@ -665,7 +701,9 @@ app_data = {
         "balance": {"no_diabetes": n0, "diabetes_or_prediabetes": n1,
                     "positive_rate": R(base)},
     },
-    "split": {"test_size": 0.20, "stratified": True, "seed": SEED},
+    "split": {"test_size": 0.20, "stratified": True, "seed": SEED,
+               "test_pos": int(y_test_v.sum()),
+               "test_neg": int(len(y_test_v) - y_test_v.sum())},
     "features": features_data,
     "eda": {
         "bmi_hist": bmi_hist,
@@ -678,6 +716,7 @@ app_data = {
     },
     "models": models_data,
     "curves": curves,
+    "test_probs": test_probs,
     "winner": winner,
     "access_sensitivity": access_data,
     "subgroups": subgroups,
