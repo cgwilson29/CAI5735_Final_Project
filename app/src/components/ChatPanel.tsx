@@ -151,13 +151,16 @@ export default function ChatPanel() {
         engines.current[key] = engine
         onEngineReady(key)
       })
-      .catch(() => {
+      .catch((err: unknown) => {
         loading.current.delete(key)
+        // Never fail silently again: name the failure (console + in-chat note).
+        const detail = err instanceof Error ? err.message : String(err)
+        console.error(`[chat] ${MODELS[key].label} failed to load:`, err)
         if (serving.current == null) {
           setStatus({ phase: 'offline' })
           pushSystem(
-            'The model could not be loaded, so I am staying in offline-knowledge mode — ' +
-              'answering from the verified project facts.',
+            `The model could not be loaded${detail ? ` (${detail})` : ''}, so I am staying in ` +
+              'offline-knowledge mode — answering from the verified project facts.',
           )
         }
       })
@@ -167,7 +170,7 @@ export default function ChatPanel() {
     void buildSystemPrompt().then((s) => {
       digest.current = s
     })
-    if (!webgpuAvailable()) {
+    if (!(await webgpuAvailable())) {
       setStatus({ phase: 'offline' })
       pushSystem(offlineNote({ phase: 'offline' }))
       return

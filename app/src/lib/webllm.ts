@@ -8,6 +8,16 @@
  * is served instead (announced) while the 3B keeps loading in the background
  * — when it finishes, new replies use it (announced). A hard 20-second
  * watchdog is the backstop. No WebGPU → offline-knowledge mode only.
+ *
+ * Version pin (2026-12-03, chat-bug fix): @mlc-ai/web-llm is pinned at
+ * EXACTLY 0.2.87 (no caret in package.json). From 0.2.88+ the bundled model
+ * list points model_lib at a flat path under binary-mlc-llm-libs/web-llm-models/
+ * that MLC re-organized into versioned dirs (v0_2_87/base/…) without uploading
+ * the 0.2_88/0.2_89 binaries → the wasm fetch 404s, CreateMLCEngine rejects,
+ * and every model load fails in every browser (chat silently degrades to
+ * offline mode). 0.2.87's list matches the UPLOADED v0_2_87/base binaries;
+ * both of our models' wasm files 200-verified. Upgrading this dep requires
+ * checking the model list's wasm URLs first.
  */
 
 import type { ChatCompletionChunk, InitProgressReport, MLCEngine } from '@mlc-ai/web-llm'
@@ -61,8 +71,20 @@ export type EngineStatus =
   | { phase: 'offline' }
   | { phase: 'error'; message: string }
 
-export function webgpuAvailable(): boolean {
-  return typeof navigator !== 'undefined' && 'gpu' in navigator
+/**
+ * WebGPU capability probe. `navigator.gpu` existing is necessary but not
+ * sufficient — sandboxed/embedded panes expose the API without a usable GPU
+ * device — so we also ask for an adapter and treat null/throw as
+ * unavailable. Async on purpose; boot() awaits it before choosing a path.
+ */
+export async function webgpuAvailable(): Promise<boolean> {
+  if (typeof navigator === 'undefined' || !('gpu' in navigator)) return false
+  try {
+    const gpu = (navigator as unknown as { gpu: { requestAdapter(): Promise<unknown | null> } }).gpu
+    return (await gpu.requestAdapter()) !== null
+  } catch {
+    return false
+  }
 }
 
 /** The model a mode wants to serve (auto prefers the 3B). */
