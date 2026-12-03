@@ -1,7 +1,12 @@
 # CAI 5735 Final Project — Predicting Diabetes or Prediabetes from CDC Health Indicators
 
 CAI 5735 final project ("build and evaluate classification models").
-**Team:** Karissa Kocourek, Cameron Wilson. Contributions: `[split — fill in]`.
+**Team:** Karissa Kocourek, Cameron Wilson. Contributions: both — in-person
+development of the notebook and code, with Cameron finalizing the code; both —
+web-app development and testing. All development used Bionic (LM Studio) with a
+local Qwen3.8 27B on a MacBook Pro (M5 Max, 128 GB unified memory).
+
+**Links:** [Interactive app (GitHub Pages)](<https://cgwilson29.github.io/CAI5735_Final_Project/>) · [Marimo notebook](https://github.com/cgwilson29/CAI5735_Final_Project/blob/main/cdc_diabetes_analysis.py)
 
 ## Question
 
@@ -99,19 +104,22 @@ _build/measure.py                           standalone re-computation of every r
 data/cdc/                                   the dataset + provenance + UCI variable metadata
 data/README.txt                             dataset index (incl. archived candidates)
 requirements.txt                            minimum versions (see table above for what was tested)
+app/                                        the interactive app (Vite + React; deploys to the GitHub Pages link above; see app/README.md)
+VIDEO_SCRIPT.md                             5-min video filming script (both authors; timed beats + production notes)
 ```
 
 ## AI-use disclosure
 
-The notebook code, generator, and analysis scaffold were drafted with AI assistance
-(Claude, via LM Studio Bionic; sessions of 2026-11-29 to 2026-12-01). All results
+The notebook code, generator, analysis scaffold, and the web app were drafted with
+AI assistance — Bionic (LM Studio) running a local Qwen3.8 27B on a MacBook Pro
+(M5 Max, 128 GB unified memory), sessions of 2026-11-29 to 2026-12-03. All results
 were executed and verified locally in the project venv (python 3.14.8) on the
 committed dataset, and both authors reviewed every cell; the final wording is ours.
 
 ## Submission
 
 - **GitHub repository:** https://github.com/cgwilson29/CAI5735_Final_Project (also provided in the discussion post)
-- Notebook (this repo) → Canvas: `[link / PDF — fill in]`
-- Discussion post (one member): `[fill in]`
-- App (GitHub Pages): `[link — fill in]`
-- Video (~5 min, public YouTube): `[link — fill in]`
+- **Marimo notebook:** [cdc_diabetes_analysis.py](https://github.com/cgwilson29/CAI5735_Final_Project/blob/main/cdc_diabetes_analysis.py) — the full analysis, in-repo; Canvas copy: `[link / PDF — to be added]`
+- **Interactive app (GitHub Pages):** <https://cgwilson29.github.io/CAI5735_Final_Project/>
+- **Video (~5 min, public YouTube):** `[link — to be added]` (filming script: `VIDEO_SCRIPT.md`)
+- **Discussion post (one member):** `[link — to be added]`

@@ -17,8 +17,8 @@ export default function Footer() {
             Team: <strong>Karissa Kocourek</strong> &amp; <strong>Cameron Wilson</strong>
           </p>
           <p>
-            Notebook &amp; app drafted with AI assistance (LM Studio Bionic, Nov 29 – Dec 2,
-            2026); every result verified locally and all final wording the authors'.
+            Notebook &amp; app drafted with AI assistance (Bionic with local Qwen3.8 27B,
+            Nov 29 – Dec 3, 2026); every result verified locally and all final wording the authors'.
           </p>
         </div>
         <div>
