@@ -119,7 +119,7 @@ committed dataset, and both authors reviewed every cell; the final wording is ou
 ## Submission
 
 - **GitHub repository:** https://github.com/cgwilson29/CAI5735_Final_Project (also provided in the discussion post)
-- **Marimo notebook:** [cdc_diabetes_analysis.py](https://github.com/cgwilson29/CAI5735_Final_Project/blob/main/cdc_diabetes_analysis.py) — the full analysis, in-repo; Canvas copy: `[link / PDF — to be added]`
+- **Marimo notebook:** [cdc_diabetes_analysis.py](https://github.com/cgwilson29/CAI5735_Final_Project/blob/main/cdc_diabetes_analysis.py) — the full analysis, in-repo; submitted to Canvas Dec 4
 - **Interactive app (GitHub Pages):** <https://cgwilson29.github.io/CAI5735_Final_Project/>
 - **Video (~5 min, public YouTube):** <https://youtu.be/kNLgj0SsQPg> (filming script: `VIDEO_SCRIPT.md`)
-- **Discussion post (one member):** `[link — to be added]`
+- **Discussion post (one member):** [Canvas](https://ufl.instructure.com/courses/574514/discussion_topics/5444889?entry_id=31346811) (submitted Dec 4)
